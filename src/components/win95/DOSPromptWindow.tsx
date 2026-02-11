@@ -55,7 +55,7 @@ export function DOSPromptWindow() {
         <input
           type="text"
           value={command}
-          onChange={(e) => setCommand(e.target.value)}
+          onChange={(e: any) => setCommand(e.target.value)}
           style={{ 
             flex: 1, 
             background: "black", 

@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <ReactMarkdown
               components={{
                 img: ({ src, alt }) => (
-                  <MarkdownImage src={src} alt={alt ?? undefined} />
+                  <MarkdownImage src={typeof src === "string" ? src : undefined} alt={alt ?? undefined} />
                 ),
               }}
             >

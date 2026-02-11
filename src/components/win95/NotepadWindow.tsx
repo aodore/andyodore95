@@ -41,7 +41,7 @@ export function NotepadWindow() {
       </div>
       <TextField
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e: any) => setText(e.target.value)}
         placeholder="Type here..."
         multiline
         rows={10}

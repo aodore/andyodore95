@@ -65,13 +65,13 @@ export function Win95Window({
           <WindowHeader active={isActive} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span>{title}</span>
             <div style={{ display: "flex", gap: "2px" }}>
-              <Button onClick={(e) => { e.stopPropagation(); onMinimize(); }}>
+              <Button onClick={(e: any) => { e.stopPropagation(); onMinimize(); }}>
                 <span style={{ fontWeight: "bold", fontSize: "10px" }}>_</span>
               </Button>
-              <Button onClick={(e) => { e.stopPropagation(); onMaximize(); }}>
+              <Button onClick={(e: any) => { e.stopPropagation(); onMaximize(); }}>
                 <span style={{ fontWeight: "bold", fontSize: "10px" }}>□</span>
               </Button>
-              <Button onClick={(e) => { e.stopPropagation(); onClose(); }}>
+              <Button onClick={(e: any) => { e.stopPropagation(); onClose(); }}>
                 <span style={{ fontWeight: "bold", fontSize: "10px" }}>×</span>
               </Button>
             </div>
@@ -168,13 +168,13 @@ export function Win95Window({
           <WindowHeader active={isActive} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span>{title}</span>
             <div style={{ display: "flex", gap: "2px" }}>
-              <Button onClick={(e) => { e.stopPropagation(); onMinimize(); }}>
+              <Button onClick={(e: any) => { e.stopPropagation(); onMinimize(); }}>
                 <span style={{ fontWeight: "bold", fontSize: "10px" }}>_</span>
               </Button>
-              <Button onClick={(e) => { e.stopPropagation(); onMaximize(); }}>
+              <Button onClick={(e: any) => { e.stopPropagation(); onMaximize(); }}>
                 <span style={{ fontWeight: "bold", fontSize: "10px" }}>□</span>
               </Button>
-              <Button onClick={(e) => { e.stopPropagation(); onClose(); }}>
+              <Button onClick={(e: any) => { e.stopPropagation(); onClose(); }}>
                 <span style={{ fontWeight: "bold", fontSize: "10px" }}>×</span>
               </Button>
             </div>

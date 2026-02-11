@@ -113,7 +113,7 @@ export function FakeBrowserWindow({ url: initialUrl, title }: FakeBrowserWindowP
           <input
             type="text"
             value={addressBarValue}
-            onChange={(e) => setAddressBarValue(e.target.value)}
+            onChange={(e: any) => setAddressBarValue(e.target.value)}
             onKeyPress={handleKeyPress}
             style={{
               flex: 1,

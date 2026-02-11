@@ -244,7 +244,7 @@ export function AndyIMChatWindow({ buddy, autoMessage = false }: AndyIMChatWindo
                 openWindow({
                   type: "browser",
                   title: "About - Internet Explorer",
-                  props: { initialUrl: "/about" }
+                  props: { url: "/about", title: "About - Internet Explorer" }
                 });
               }
             }
@@ -355,7 +355,7 @@ export function AndyIMChatWindow({ buddy, autoMessage = false }: AndyIMChatWindo
 
       const response = getContextualResponse();
       const responseText = typeof response === 'string' ? response : response.text;
-      const responseLink = typeof response === 'object' ? response.link : undefined;
+      const responseLink = typeof response === 'object' && 'link' in response ? response.link : undefined;
       
       setChatMessages(prev => [...prev, {
         from: buddy.name,
@@ -461,8 +461,8 @@ export function AndyIMChatWindow({ buddy, autoMessage = false }: AndyIMChatWindo
       }}>
         <TextField
           value={messageInput}
-          onChange={(e) => setMessageInput(e.target.value)}
-          onKeyDown={(e) => {
+          onChange={(e: any) => setMessageInput(e.target.value)}
+          onKeyDown={(e: any) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
               handleSendMessage();
