@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Future OS (used in iframe content) */
+  --surface: #0d0d0f;
+  --surface-muted: #16161a;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --text: #f0f0f2;
+  --text-muted: #8a8a8f;
+  --accent: #00d4aa;
+  --accent-muted: rgba(0, 212, 170, 0.6);
+  --accent-glow: rgba(0, 212, 170, 0.25);
+}
+
+/* Windows 95 Cursor Styles */
+.win95-cursor,
+.win95-cursor * {
+  cursor: default !important;
+}
+
+.win95-cursor button,
+.win95-cursor a,
+.win95-cursor [role="button"],
+.win95-cursor .cursor-pointer {
+  cursor: pointer !important;
+}
+
+.win95-cursor input[type="text"],
+.win95-cursor textarea,
+.win95-cursor [contenteditable] {
+  cursor: text !important;
+}
+
+/* Custom Windows 95 style cursors using SVG */
+.win95-cursor {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="20" fill="white" stroke="black" stroke-width="1"><path d="M0,0 L0,16 L4,12 L7,19 L9,18 L6,11 L11,11 Z"/></svg>') 0 0, default;
+}
+
+.win95-cursor button:hover,
+.win95-cursor a:hover,
+.win95-cursor [role="button"]:hover {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="20" fill="white" stroke="black" stroke-width="1"><path d="M3,0 L3,9 L0,9 L7,14 L14,9 L11,9 L11,0 Z"/></svg>') 7 10, pointer;
+}
+
+/* Next.js dev tools portal positioning override */
+nextjs-portal {
+  left: auto !important;
+  top: auto !important;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-[var(--surface)] text-[var(--text)] font-body;
+  }
+}
+
+@layer utilities {
+  .panel {
+    @apply border border-surface-border rounded-lg bg-surface-muted;
+  }
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+}
+
+/* ── Synthwave animated background ── */
+.synthwave-bg {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(
+    180deg,
+    #0a0015 0%,
+    #1a0030 25%,
+    #2d1050 40%,
+    #4a1070 50%,
+    #ff2975 58%,
+    #ff6b35 62%,
+    #0a0015 63%,
+    #0a0015 100%
+  );
+}
+
+/* Sun */
+.synthwave-sun {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    #ff2975 0%,
+    #ff6b35 40%,
+    #ffe066 80%,
+    #ffffff 100%
+  );
+  box-shadow:
+    0 0 60px rgba(255, 41, 117, 0.6),
+    0 0 120px rgba(255, 107, 53, 0.3);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Horizontal scanlines through the sun */
+.synthwave-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 6px,
+    #0a0015 6px,
+    #0a0015 9px
+  );
+}
+
+/* Perspective grid floor */
+.synthwave-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 60%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.synthwave-grid-inner {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 0;
+  height: 200%;
+  transform: perspective(400px) rotateX(65deg);
+  transform-origin: top center;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 41, 117, 0.5) 0px,
+      rgba(255, 41, 117, 0.5) 1px,
+      transparent 1px,
+      transparent 80px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 41, 117, 0.5) 0px,
+      rgba(255, 41, 117, 0.5) 1px,
+      transparent 1px,
+      transparent 80px
+    );
+  background-size: 80px 80px;
+  animation: synthwave-scroll 2s linear infinite;
+}
+
+@keyframes synthwave-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 80px;
+  }
+}
+
+/* Stars */
+.synthwave-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.synthwave-stars::before,
+.synthwave-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 40% 10%, rgba(255,255,255,1), transparent),
+    radial-gradient(1px 1px at 55% 28%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 70% 8%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 85% 22%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 15% 45%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 33% 5%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 60% 42%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 78% 38%, rgba(255,255,255,1), transparent),
+    radial-gradient(1px 1px at 92% 12%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 5% 30%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 48% 20%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 65% 50%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 20% 52%, rgba(255,255,255,0.7), transparent);
+  animation: synthwave-twinkle 4s ease-in-out infinite alternate;
+}
+
+.synthwave-stars::after {
+  animation-delay: -2s;
+  opacity: 0.6;
+  transform: scale(1.2) translateX(10%);
+}
+
+@keyframes synthwave-twinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* White icon labels on dark wallpapers */
+.dark-wallpaper .group span {
+  color: #fff !important;
+  background: transparent !important;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.5);
+}
