@@ -18,13 +18,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.(woff|woff2)$/,
-      type: "asset/resource",
-    });
-    return config;
-  },
 };
 
 export default nextConfig;
